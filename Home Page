@@ -34,7 +34,7 @@
       </a>
       <a class="card" href="find-books.html" style="text-decoration:none;">
         <div class="card-title">🔍 Find Books</div>
-        <div class="card-meta">See what's on the shelves near you.</div>
+        <div class="card-meta">See what's on our shelves.</div>
       </a>
       <a class="card" href="book-request.html" style="text-decoration:none;">
         <div class="card-title">📝 Book Request</div>
@@ -53,11 +53,19 @@
 </nav>
 
 <style>
+  /* Bigger top bar text */
+  .site-header .wordmark { font-size: 34px; }
+  .site-header .site-nav a { font-size: 22px; }
+
+  /* Center the heading and the cards as one group */
   .hero {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 560px) minmax(0, 440px);
+    justify-content: center;
     align-items: center;
     gap: 56px;
+    max-width: 1100px;
+    margin: 0 auto;
     padding: 32px 0 24px;
   }
   .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
@@ -69,7 +77,9 @@
     margin-bottom: 34px;
   }
   .hero .card { padding: 22px 24px; }
+
   @media (max-width: 760px) {
+    .site-header .wordmark { font-size: 26px; }
     .hero { grid-template-columns: 1fr; gap: 26px; padding: 6px 0 0; }
     .hero-tagline { font-size: 21px; margin-bottom: 26px; }
     .hero .card { padding: 16px 18px; }
@@ -88,3 +98,4 @@ if (window.location.hash.includes('type=recovery')) {
 
 </body>
 </html>
+
