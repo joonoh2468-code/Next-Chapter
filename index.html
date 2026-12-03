@@ -53,34 +53,55 @@
 </nav>
 
 <style>
-  /* Bigger top bar text */
-  .site-header .wordmark { font-size: 34px; }
-  .site-header .site-nav a { font-size: 22px; }
+  /* Top bar text, a bit smaller than last version */
+  .site-header .wordmark { font-size: 30px; }
+  .site-header .site-nav a { font-size: 19px; }
 
-  /* Center the heading and the cards as one group */
+  /* Center the heading and cards on the page, side to side and top to bottom */
+  main {
+    max-width: none !important;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 24px;
+    box-sizing: border-box;
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 560px) minmax(0, 440px);
+    grid-template-columns: auto minmax(0, 460px);
     justify-content: center;
     align-items: center;
-    gap: 56px;
-    max-width: 1100px;
+    gap: 64px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 32px 0 24px;
+    padding: 40px 0;
   }
   .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+
+  /* Bigger centerpiece text */
+  .hero .hero-xl { font-size: 150px; line-height: 1; }
   .hero-tagline {
     font-family: var(--serif);
-    font-size: 26px;
+    font-size: 30px;
     line-height: 1.35;
-    max-width: 24ch;
+    max-width: 26ch;
     margin-bottom: 34px;
   }
+  .hero .btn { font-size: 20px; }
   .hero .card { padding: 22px 24px; }
 
+  @media (max-width: 1100px) {
+    .hero .hero-xl { font-size: 110px; }
+  }
   @media (max-width: 760px) {
-    .site-header .wordmark { font-size: 26px; }
+    .site-header .wordmark { font-size: 24px; }
+    main { min-height: 0; padding: 0 16px; }
     .hero { grid-template-columns: 1fr; gap: 26px; padding: 6px 0 0; }
+    .hero .hero-xl { font-size: 64px; }
     .hero-tagline { font-size: 21px; margin-bottom: 26px; }
     .hero .card { padding: 16px 18px; }
   }
