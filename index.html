@@ -53,36 +53,42 @@
 </nav>
 
 <style>
-  /* Top bar text, a bit smaller than last version */
-  .site-header .wordmark { font-size: 30px; }
-  .site-header .site-nav a { font-size: 19px; }
+  /* The top bar is NOT restyled here, so it uses the original sizes from styles.css. */
 
-  /* Center the heading and cards on the page, side to side and top to bottom */
-  main {
+  /* Let the page fill the screen so the centerpiece sits in the exact middle
+     of the space between the top bar and the footer band. */
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  body > .site-header,
+  body > .footer-band,
+  body > .tab-bar { flex: none; }
+  body > main {
+    flex: 1;
     max-width: none !important;
     width: 100%;
     margin: 0 !important;
     padding: 0 24px;
     box-sizing: border-box;
-    min-height: calc(100vh - 200px);
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: center;      /* vertical center */
+    justify-content: center;  /* horizontal center */
   }
+
+  /* Heading block + cards centered as one group, boxes close to the heading */
   .hero {
     display: grid;
-    grid-template-columns: auto minmax(0, 460px);
+    grid-template-columns: auto 380px;
     justify-content: center;
     align-items: center;
-    gap: 64px;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
+    gap: 36px;
     padding: 40px 0;
   }
   .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
 
-  /* Bigger centerpiece text */
+  /* Centerpiece text sizes (unchanged from the version you liked) */
   .hero .hero-xl { font-size: 150px; line-height: 1; }
   .hero-tagline {
     font-family: var(--serif);
@@ -97,10 +103,12 @@
   @media (max-width: 1100px) {
     .hero .hero-xl { font-size: 110px; }
   }
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 26px; }
+  }
   @media (max-width: 760px) {
-    .site-header .wordmark { font-size: 24px; }
-    main { min-height: 0; padding: 0 16px; }
-    .hero { grid-template-columns: 1fr; gap: 26px; padding: 6px 0 0; }
+    body > main { align-items: flex-start; padding: 0 16px; }
+    .hero { padding: 6px 0 0; }
     .hero .hero-xl { font-size: 64px; }
     .hero-tagline { font-size: 21px; margin-bottom: 26px; }
     .hero .card { padding: 16px 18px; }
