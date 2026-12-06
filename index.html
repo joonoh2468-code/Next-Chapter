@@ -19,6 +19,7 @@
 </header>
 
 <main>
+  <section class="hero-screen">
   <div class="hero">
     <div class="hero-copy">
       <span class="eyebrow">Free book shelves</span>
@@ -42,6 +43,22 @@
       </a>
     </div>
   </div>
+  <a class="scroll-cue" href="#mission" aria-label="Scroll to our mission">Our mission &darr;</a>
+  </section>
+
+  <!-- Mission & vision -->
+  <section class="about" id="mission">
+    <div class="about-block">
+      <span class="eyebrow">Our mission</span>
+      <h2 class="display about-title">Why we do this</h2>
+      <p class="about-text">Reduce the barriers that lower-income families face in getting high-quality books for their children throughout Douglas County.</p>
+    </div>
+    <div class="about-block" id="vision">
+      <span class="eyebrow">Our vision</span>
+      <h2 class="display about-title">Where we're headed</h2>
+      <p class="about-text">To build a community where every child has a book that they own in their homes to foster literacy and a love for learning, imagination, and curiosity early on in a child&rsquo;s life.</p>
+    </div>
+  </section>
 </main>
 
 <div class="footer-band"></div>
@@ -55,27 +72,25 @@
 <style>
   /* The top bar is NOT restyled here, so it uses the original sizes from styles.css. */
 
-  /* Let the page fill the screen so the centerpiece sits in the exact middle
-     of the space between the top bar and the footer band. */
-  body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  body > .site-header,
-  body > .footer-band,
-  body > .tab-bar { flex: none; }
+  html { scroll-behavior: smooth; }
   body > main {
-    flex: 1;
     max-width: none !important;
     width: 100%;
     margin: 0 !important;
     padding: 0 24px;
     box-sizing: border-box;
+  }
+
+  /* First screen: the centerpiece sits in the exact middle of the space
+     below the top bar. --header-h is measured by the script at the bottom. */
+  .hero-screen {
+    position: relative;
+    min-height: calc(100vh - var(--header-h, 80px));
     display: flex;
     align-items: center;      /* vertical center */
     justify-content: center;  /* horizontal center */
   }
+  html { scroll-padding-top: var(--header-h, 80px); }
 
   /* Heading block + cards centered as one group, boxes close to the heading */
   .hero {
@@ -88,7 +103,7 @@
   }
   .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
 
-  /* Centerpiece text sizes (unchanged from the version you liked) */
+  /* Centerpiece text sizes (unchanged) */
   .hero .hero-xl { font-size: 150px; line-height: 1; }
   .hero-tagline {
     font-family: var(--serif);
@@ -100,22 +115,66 @@
   .hero .btn { font-size: 20px; }
   .hero .card { padding: 22px 24px; }
 
+  /* Small "scroll down" link at the bottom of the first screen */
+  .scroll-cue {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--serif);
+    font-size: 18px;
+    color: inherit;
+    opacity: 0.7;
+    text-decoration: none;
+  }
+  .scroll-cue:hover { opacity: 1; }
+
+  /* Mission & vision */
+  .about {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 96px 0 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+  .about-block { display: flex; flex-direction: column; align-items: flex-start; }
+  .about-title { font-size: 48px; line-height: 1.1; margin: 16px 0 18px; }
+  .about-text {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
   @media (max-width: 1100px) {
     .hero .hero-xl { font-size: 110px; }
   }
   @media (max-width: 960px) {
     .hero { grid-template-columns: 1fr; gap: 26px; }
+    .about { grid-template-columns: 1fr; gap: 48px; padding: 64px 0 80px; }
   }
   @media (max-width: 760px) {
-    body > main { align-items: flex-start; padding: 0 16px; }
+    body > main { padding: 0 16px; }
+    .hero-screen { min-height: 0; align-items: flex-start; padding-bottom: 64px; }
     .hero { padding: 6px 0 0; }
     .hero .hero-xl { font-size: 64px; }
     .hero-tagline { font-size: 21px; margin-bottom: 26px; }
     .hero .card { padding: 16px 18px; }
+    .about-title { font-size: 34px; }
+    .about-text { font-size: 19px; }
   }
 </style>
 
 <script>
+// Measure the top bar so the first screen fills exactly the space below it.
+function setHeaderHeight() {
+  var h = document.querySelector('.site-header');
+  if (h) document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px');
+}
+setHeaderHeight();
+window.addEventListener('resize', setHeaderHeight);
+
 // Supabase's password-recovery emails always land on the site's root
 // URL with a "type=recovery" token in the link. If that's what
 // brought someone here, forward them straight to the real reset page
