@@ -49,13 +49,11 @@
   <!-- Mission & vision -->
   <section class="about" id="mission">
     <div class="about-block">
-      <span class="eyebrow">Our mission</span>
-      <h2 class="display about-title">Why we do this</h2>
+      <h2 class="about-title">Mission Statement</h2>
       <p class="about-text">Reduce the barriers that lower-income families face in getting high-quality books for their children throughout Douglas County.</p>
     </div>
     <div class="about-block" id="vision">
-      <span class="eyebrow">Our vision</span>
-      <h2 class="display about-title">Where we're headed</h2>
+      <h2 class="about-title">Vision Statement</h2>
       <p class="about-text">To build a community where every child has a book that they own in their homes to foster literacy and a love for learning, imagination, and curiosity early on in a child&rsquo;s life.</p>
     </div>
   </section>
@@ -138,8 +136,27 @@
     grid-template-columns: 1fr 1fr;
     gap: 64px;
   }
-  .about-block { display: flex; flex-direction: column; align-items: flex-start; }
-  .about-title { font-size: 48px; line-height: 1.1; margin: 16px 0 18px; }
+  /* Squiggly pink box around each statement */
+  .about-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 40px 44px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='%23b85d6a' stroke-width='2.5'/%3E%3C/svg%3E") top left / 24px 10px repeat-x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='%23b85d6a' stroke-width='2.5'/%3E%3C/svg%3E") bottom left / 24px 10px repeat-x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='24'%3E%3Cpath d='M5 0 Q0 6 5 12 T5 24' fill='none' stroke='%23b85d6a' stroke-width='2.5'/%3E%3C/svg%3E") top left / 10px 24px repeat-y,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='24'%3E%3Cpath d='M5 0 Q0 6 5 12 T5 24' fill='none' stroke='%23b85d6a' stroke-width='2.5'/%3E%3C/svg%3E") top right / 10px 24px repeat-y;
+    background-origin: border-box;
+  }
+  .about-title {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #b85d6a;
+    margin: 0 0 18px;
+  }
   .about-text {
     font-family: var(--serif);
     font-size: 22px;
@@ -161,7 +178,8 @@
     .hero .hero-xl { font-size: 64px; }
     .hero-tagline { font-size: 21px; margin-bottom: 26px; }
     .hero .card { padding: 16px 18px; }
-    .about-title { font-size: 34px; }
+    .about-title { font-size: 30px; }
+    .about-block { padding: 30px 26px 32px; }
     .about-text { font-size: 19px; }
   }
 </style>
